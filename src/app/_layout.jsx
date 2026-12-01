@@ -1,42 +1,141 @@
 import { StatusBar } from "expo-status-bar";
-import { Pressable, StyleSheet, Text, TextInput } from "react-native";
+import {
+  FlatList,
+  KeyboardAvoidingView,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 export default function RootLayout() {
   return (
-  <SafeAreaView style={styles.container}>
- <Text>Hi There</Text>
- <Text style={styles.label}> Full Name</Text>
- <TextInput placeholder="Full Name" style={styles.input} placeholderTextColor={'#717171'}/>
- 
- <Pressable style={styles.button}  onPress={() => {console.log("Pressed")}}>
-  <Text style={styles.buttonText}>Submit</Text>
- </Pressable>
- <StatusBar backgrondColor="#010709" style="light" />
+    <SafeAreaView style={styles.container}>
+{/* <FlatList data={["Hi", "Hello", "Hey"]}
+ renderItem={({ item , index }) => {console.log({item, index} );
+  return <View>
+     <Text   style={{color: '#BDBDBD'}}>{item}</Text>
+      </View>} } 
+      ItemSeparatorComponent={<View style={{height: 1, backgroundColor: '#BDBDBD'}} />}
+      
+      /> */}
+      <KeyboardAvoidingView behavior="padding" >
 
-  </SafeAreaView>
- 
+         <ScrollView containerStyle={styles.scrollView}>
+        <Text style={styles.formTitle}>Register</Text>
+        <View style={styles.inputContainer} >
+          <Text style={styles.label}> First Name</Text>
+          <TextInput
+            placeholder="First Name"
+            style={styles.input}
+            placeholderTextColor={'#717171'}
+            onChangeText={(text) => { console.log(text) }} />
+        </View>
+
+
+        <View style={styles.inputContainer} >
+          <Text style={styles.label}> Last  Name</Text>
+          <TextInput
+            placeholder="Last Name"
+            style={styles.input}
+            placeholderTextColor={'#717171'}
+            onChangeText={(text) => { console.log(text) }} />
+        </View>
+
+
+        <View style={styles.inputContainer} >
+          <Text style={styles.label}> Gender</Text>
+          <TextInput
+            placeholder="Gender"
+            style={styles.input}
+            placeholderTextColor={'#717171'}
+            onChangeText={(text) => { console.log(text) }} />
+        </View>
+
+
+        <View style={styles.inputContainer} >
+          <Text style={styles.label}> Phone Number</Text>
+          <TextInput
+            placeholder="Phone Number"
+            style={styles.input}
+            placeholderTextColor={'#717171'}
+            onChangeText={(text) => { console.log(text) }} />
+        </View>
+
+
+        <View style={styles.inputContainer} >
+          <Text style={styles.label}>Email</Text>
+          <TextInput
+            placeholder="Email"
+            style={styles.input}
+            placeholderTextColor={'#717171'}
+            onChangeText={(text) => { console.log(text) }} />
+        </View>
+
+
+        <View style={styles.inputContainer} >
+          <Text style={styles.label}> Password</Text>
+          <TextInput
+            placeholder="Password"
+            style={styles.input}
+            placeholderTextColor={'#717171'}
+            onChangeText={(text) => { console.log(text) }} />
+        </View>
+
+        <View style={styles.inputContainer} >
+          <Text style={styles.label}> Confirm Password</Text>
+          <TextInput
+            placeholder="Confirm Password"
+            style={styles.input}
+            placeholderTextColor={'#717171'}
+            onChangeText={(text) => { console.log(text) }} />
+        </View>
+
+
+        <Pressable style={styles.button} onPress={() => { console.log("Pressed") }}>
+          <Text style={styles.buttonText}>Submit</Text>
+        </Pressable>
+      </ScrollView>
+      </KeyboardAvoidingView>
      
-  
-    );
+
+      <StatusBar backgrondColor="#010709" style="light" />
+
+    </SafeAreaView>
+
+
+
+  );
 }
 
 const styles = StyleSheet.create({
   container: {
     backgroundColor: '#010709',
-    flex:1,
-    paddingHorizontal:20
+    flex: 1,
+    paddingHorizontal: 20
   },
-  label :{
-    color:'#BDBDBD'
+  scrollView:{
+    gap: 15,
+    paddingVertical: 20
+  },
+  formTitle: {
+    color: '#BDBDBD',
+    fontSize: 34,
+    marginVertical: 10
+  },
+  label: {
+    color: '#BDBDBD'
 
   },
-  input:{
-    borderRadius:0.8,
+  input: {
+    borderRadius: 0.8,
     borderColor: '#BDBDBD',
-    padding:5,
+    padding: 5,
     paddingHorizontal: 10,
     color: '#BDBDBD',
-    borderWidth:0.8
+    borderWidth: 0.8
 
 
   },
@@ -45,12 +144,12 @@ const styles = StyleSheet.create({
     padding: 15,
     marginTop: 20,
     borderRadius: 5,
-    
+
   },
   buttonText: {
- color: 'white',
- textAlign: 'center',
- textTransform: 'uppercase'
+    color: 'white',
+    textAlign: 'center',
+    textTransform: 'uppercase'
   },
 
 })
