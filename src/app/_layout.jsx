@@ -1,6 +1,6 @@
 import { StatusBar } from "expo-status-bar";
 import {
-  FlatList,
+  ActivityIndicator,
   KeyboardAvoidingView,
   Pressable,
   ScrollView,
@@ -21,6 +21,17 @@ export default function RootLayout() {
       ItemSeparatorComponent={<View style={{height: 1, backgroundColor: '#BDBDBD'}} />}
       
       /> */}
+{/* 
+      <Image
+      style={{ width: 100, height: 100, alignSelf: 'center', marginVertical: 20 }}
+      source={require('@/assets/images/icon.png')}
+       /> */}
+
+       {/* <ActivityIndicator 
+       color={'#BDBDBD'}
+       size={'10'}
+       /> */}
+
       <KeyboardAvoidingView behavior="padding" >
 
          <ScrollView containerStyle={styles.scrollView}>
